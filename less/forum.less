@@ -1,3 +1,13 @@
+// The UI kit (see the template README, "UI kit"): the composer "Photo contest" chip.
+#edkit-Shutter {
+  @import "kit/base";
+  @import "kit/chip";
+}
+
+& {
+  #edkit-Shutter > .chip(Shutter);
+}
+
 // Shutter — photo contests. Theme colours only, so dark mode and any theme
 // carry over; gold, silver and bronze are the one fixed palette.
 
@@ -9,12 +19,10 @@
 .Badge--shutter-voting { --badge-bg: var(--primary-color); }
 .Badge--shutter-closed { --badge-bg: var(--muted-color); }
 
-.ShutterComposerButton.active { color: var(--primary-color); }
-
 .Shutter {
   margin: 24px 0 8px;
   padding: 16px;
-  border: 1px solid var(--control-bg);
+  border-width: 1px; border-style: solid; border-color: var(--control-bg);
   border-radius: var(--border-radius);
   background: var(--body-bg);
   font-size: 14px;
@@ -73,7 +81,7 @@
     display: block; width: 100%; height: 100%; object-fit: cover;
     background-size: cover; background-position: center;
   }
-  &:focus-visible { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+  &:focus-visible { outline-width: 2px; outline-style: solid; outline-color: var(--primary-color); outline-offset: -2px; }
 }
 .Shutter-tileFoot { display: flex; align-items: center; gap: 6px; padding: 6px 8px; min-height: 36px; }
 .Shutter-tileTitle { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 13px; }
@@ -174,7 +182,7 @@
 .ShutterLightbox-voters { font-size: 13px; color: var(--muted-color); span { font-weight: 600; } }
 .ShutterLightbox-scoreButtons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 6px; }
 .Shutter-scoreButton {
-  min-height: 36px; border: 1px solid var(--control-bg); border-radius: var(--border-radius);
+  min-height: 36px; border-width: 1px; border-style: solid; border-color: var(--control-bg); border-radius: var(--border-radius);
   background: var(--body-bg); color: var(--text-color); font-weight: 600; cursor: pointer;
   &.is-active { background: var(--primary-color); border-color: var(--primary-color); color: var(--body-bg); }
 }
@@ -183,7 +191,7 @@
 .ShutterDrop {
   display: flex; align-items: center; justify-content: center;
   min-height: 160px; margin-bottom: 12px; padding: 12px;
-  border: 2px dashed var(--control-bg); border-radius: var(--border-radius);
+  border-width: 2px; border-style: dashed; border-color: var(--control-bg); border-radius: var(--border-radius);
   cursor: pointer; text-align: center; color: var(--muted-color);
   &:hover, &:focus-within { border-color: var(--primary-color); }
   &.has-file { border-style: solid; }
@@ -210,7 +218,7 @@
 
 .ShutterIntegrity-entry { margin-top: 16px; header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } }
 .ShutterIntegrity-count { margin-left: auto; color: var(--muted-color); }
-.ShutterIntegrity-table { width: 100%; margin-top: 6px; td { padding: 4px 6px; border-top: 1px solid var(--control-bg); vertical-align: top; } tr.is-voided td:first-child { text-decoration: line-through; color: var(--muted-color); } }
+.ShutterIntegrity-table { width: 100%; margin-top: 6px; td { padding: 4px 6px; border-top-width: 1px; border-top-style: solid; border-top-color: var(--control-bg); vertical-align: top; } tr.is-voided td:first-child { text-decoration: line-through; color: var(--muted-color); } }
 .ShutterIntegrity-reason { display: inline-block; margin: 0 4px 4px 0; padding: 1px 8px; border-radius: 999px; background: var(--control-bg); font-size: 12px; }
 
 // /contests
@@ -218,7 +226,7 @@
 .ShutterContests { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .ShutterContest {
   display: flex; flex-direction: column; height: 100%;
-  border: 1px solid var(--control-bg); border-radius: var(--border-radius); overflow: hidden;
+  border-width: 1px; border-style: solid; border-color: var(--control-bg); border-radius: var(--border-radius); overflow: hidden;
   color: var(--text-color);
   &:hover { text-decoration: none; border-color: var(--primary-color); }
 }

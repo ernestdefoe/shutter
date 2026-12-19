@@ -14,6 +14,7 @@ import notifications from './notifications';
 import Mount from './components/Mount';
 import DiscussionPage from 'flarum/forum/components/DiscussionPage';
 import { remember } from './deepLink';
+import addComposerChip from './kit/composerChip';
 
 /*
  * Everything here runs on every page for every visitor, so it is only the
@@ -88,29 +89,23 @@ app.initializers.add('ernestdefoe-shutter', () => {
     );
   });
 
-  // Staff can make a new discussion a contest as they write it. Composers are
-  // lazy in Flarum 2, so they are extended by module name, and the choice is
-  // kept on the composer's body attrs, which survive redraws.
-  extend('flarum/forum/components/DiscussionComposer', 'headerItems', function (this: any, items: ItemList<Mithril.Children>) {
-    if (!app.forum.attribute('canManagePhotoContests')) return;
-    const attrs = this.composer.body.attrs;
-
-    items.add(
-      'photoContest',
-      <Button
-        className={'Button Button--ua-reset ShutterComposerButton' + (attrs.shutterContest ? ' active' : '')}
-        icon="fas fa-camera-retro"
-        onclick={() =>
-          app.modal.show(() => import('./components/ContestEditorModal'), {
-            draft: attrs.shutterContest ?? null,
-            onDraft: (value: Record<string, unknown> | null) => (attrs.shutterContest = value),
-          })
-        }
-      >
-        {t(attrs.shutterContest ? 'composer.edit' : 'composer.add')}
-      </Button>,
-      1
-    );
+  // Staff can make a new discussion a photo contest as they write it: the UI kit's composer chip, spaced
+  // 15px from its neighbours edge to edge and on FoF Polls' centre line. The choice is kept on the
+  // composer's body attrs, which survive redraws. A contest needs a discussion of its own: no reply chip.
+  addComposerChip({
+    key: 'photoContest',
+    icon: 'fas fa-camera-retro',
+    composers: ['discussion'],
+    visible: () => !!app.forum.attribute('canManagePhotoContests'),
+    active: (body) => !!body.composer.body.attrs.shutterContest,
+    label: (body) => t(body.composer.body.attrs.shutterContest ? 'composer.edit' : 'composer.add'),
+    onclick: (body) => {
+      const attrs = body.composer.body.attrs;
+      app.modal.show(() => import('./components/ContestEditorModal'), {
+        draft: attrs.shutterContest ?? null,
+        onDraft: (value: Record<string, unknown> | null) => (attrs.shutterContest = value),
+      });
+    },
   });
 
   extend('flarum/forum/components/DiscussionComposer', 'data', function (this: any, data: Record<string, unknown>) {
